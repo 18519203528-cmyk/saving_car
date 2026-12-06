@@ -3,6 +3,7 @@
 #include "main.h"
 #include "can.h"
 #include "gpio.h"
+#include "spi.h" // 新增：BMI088 使用 SPI1
 
 #include "MyCan.h"
 #include "pid.h"
@@ -20,6 +21,7 @@ int main(void)
   SystemClock_Config(); 
   MX_GPIO_Init();
   MX_CAN1_Init();
+  MX_SPI1_Init(); // 新增：初始化 SPI1
   MyCan_Init();
   QD4310_Enable(&motor1);
   QD4310_Enable(&motor2);
