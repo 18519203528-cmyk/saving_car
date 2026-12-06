@@ -49,7 +49,7 @@ target_sources(${CMAKE_PROJECT_NAME} PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/Core/Src/pid.c
     ${CMAKE_CURRENT_SOURCE_DIR}/Core/Src/speed.c
     ${CMAKE_CURRENT_SOURCE_DIR}/Core/Src/BMI088driver.c
-    ${CMAKE_CURRENT_SOURCE_DIR}/Core/Src/BMI088Middleware_SPI.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/Core/Src/BMI088Middleware.c
 )
 
 # Add include paths

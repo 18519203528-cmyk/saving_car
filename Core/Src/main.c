@@ -8,7 +8,12 @@
 #include "MyCan.h"
 #include "pid.h"
 #include "speed.h"
+#include "BMI088driver.h"
 
+uint8_t imu_status;
+float gyro[3];  // 三轴角速度
+float accel[3]; // 三轴加速度
+float temp;     // 温度
 void SystemClock_Config(void);  
 QD4310_t motor1 = {.id = 1U, .hcan = &hcan1};
 QD4310_t motor2 = {.id = 2U, .hcan = &hcan1};
@@ -17,28 +22,18 @@ QD4310_t motor3 = {.id = 3U, .hcan = &hcan1};
 
 int main(void)
 {
-  HAL_Init();
-  SystemClock_Config(); 
-  MX_GPIO_Init();
-  MX_CAN1_Init();
-  MX_SPI1_Init(); // 新增：初始化 SPI1
-  MyCan_Init();
-  QD4310_Enable(&motor1);
-  QD4310_Enable(&motor2);
-  QD4310_Enable(&motor3);
-  PID_init(1);
-  PID_init(2);
-  PID_init(3);
+    HAL_Init();
+    SystemClock_Config();
+    MX_GPIO_Init();
+    MX_SPI1_Init();
 
-  while (1)
-  {
-     
-    CountSpeed(20,0,5);
-    // QD4310_SetSpeed(&tor1,50);
-    HAL_Delay(1);
+    imu_status = BMI088_init(); // 初始化陀螺仪
 
-  }
-  
+    while (1)
+    {
+        BMI088_read(gyro, accel, &temp);
+        HAL_Delay(10);
+    }
 }
 
 
