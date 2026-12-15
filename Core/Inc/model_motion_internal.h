@@ -7,7 +7,7 @@
 #ifndef MODEL_MOTION_INTERNAL_H
 #define MODEL_MOTION_INTERNAL_H
 
-#include "model/model.h"
+#include "model.h"
 #include "model_core_internal.h"
 #include "model_pose_internal.h"
 

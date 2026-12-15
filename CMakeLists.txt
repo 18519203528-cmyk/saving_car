@@ -50,6 +50,12 @@ target_sources(${CMAKE_PROJECT_NAME} PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/Core/Src/speed.c
     ${CMAKE_CURRENT_SOURCE_DIR}/Core/Src/BMI088driver.c
     ${CMAKE_CURRENT_SOURCE_DIR}/Core/Src/BMI088Middleware.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/Core/Src/imu.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/Core/Src/model_motion.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/Core/Src/model_math.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/Core/Src/car_motion.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/Core/Src/alg_basic.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/Core/Src/alg_filter_iir.c
 )
 
 # Add include paths

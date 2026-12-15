@@ -8,18 +8,19 @@
 #include "MyCan.h"
 #include "pid.h"
 #include "speed.h"
+#include "imu_internal.h"
 #include "BMI088driver.h"
+#include "car_motion.h"
 
 uint8_t imu_status;
-float gyro[3];  // 三轴角速度
-float accel[3]; // 三轴加速度
-float temp;     // 温度
+volatile float test_w = 0.3F; // 测试车身旋转角速度
 void SystemClock_Config(void);  
 QD4310_t motor1 = {.id = 1U, .hcan = &hcan1};
 QD4310_t motor2 = {.id = 2U, .hcan = &hcan1};
 QD4310_t motor3 = {.id = 3U, .hcan = &hcan1};
-
-
+volatile float a =0;
+volatile float w =0.0;
+volatile float target_angle = 00.0F;
 int main(void)
 {
     HAL_Init();
@@ -28,15 +29,32 @@ int main(void)
     MX_SPI1_Init();
 
     imu_status = BMI088_init(); // 初始化陀螺仪
-
-    while (1)
+    // BMI088初始化成功后进行零偏校准
+    if (imu_status != BMI088_NO_ERROR)
     {
-        BMI088_read(gyro, accel, &temp);
-        HAL_Delay(10);
+        Error_Handler();
     }
+
+// 静止状态下进行零偏校准
+BSP_InternalImuInitialize();
+CarMotion_Init(); // 初始化角度PID控制状态
+MX_CAN1_Init();
+MyCan_Init();
+
+PID_init(1);
+PID_init(2);
+PID_init(3);
+
+QD4310_Enable(&motor1);
+QD4310_Enable(&motor2);
+QD4310_Enable(&motor3);   
+
+while (1)
+{
+CountSpeed(0.0F, 0.0F, AngleControl(target_angle));
+HAL_Delay(10);
 }
-
-
+}
 
 
 
